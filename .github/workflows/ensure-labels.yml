@@ -1,0 +1,33 @@
+name: Ensure repo-governance labels
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "config/repo-governance.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ensure-labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Ensure labels
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          APPLICATION_ID: ${{ vars.APPLICATION_ID }}
+          APPLICATION_PRIVATE_KEY: ${{ secrets.APPLICATION_PRIVATE_KEY }}
+        run: python scripts/ensure_labels.py

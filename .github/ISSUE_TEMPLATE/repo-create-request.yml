@@ -1,0 +1,30 @@
+name: "🆕 Repository creation request"
+description: Request a new repository to be created in the organization.
+title: "[Repo Create]: "
+labels: ["repo-request:create"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request a new repository. Once submitted, an automated
+        check will validate the repository name against our naming convention
+        and confirm the name is available. If everything is green the request
+        is automatically executed.
+  - type: input
+    id: repository-name
+    attributes:
+      label: Repository name
+      description: >
+        Must match the naming convention: `<prefix>-<name>`, where the prefix
+        is exactly 5 characters (e.g. `team1-my-service`). Max 50 characters total.
+      placeholder: team1-my-service
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Short description of the repository, used as the GitHub repo description.
+      placeholder: What is this repository for?
+    validations:
+      required: true

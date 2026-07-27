@@ -1,0 +1,32 @@
+# Configuration for the repo-governance issue-ops workflows.
+# Consumed by scripts/ghgov/config.py
+
+# GitHub organization that repositories are created in / archived from.
+org: "my-org"
+
+# Naming convention enforced on requested repository names.
+# Expected shape: "<prefix>-<name>", e.g. "team1-my-service".
+naming_convention:
+  # Regex the full repo name must match. Keep prefix_length/max_length below
+  # in sync with this pattern if you change it.
+  pattern: '^[a-z0-9]{5}-[a-z0-9-]+$'
+  # Required length of the prefix segment (before the first "-").
+  prefix_length: 5
+  # Maximum total length of the repo name.
+  max_length: 50
+
+# Labels used to drive/annotate the issue-ops workflows.
+labels:
+  create_request: "repo-request:create"
+  archive_request: "repo-request:archive"
+  execute: "execute"
+  needs_changes: "needs-changes"
+  blocked: "blocked"
+  completed: "completed"
+  failed: "failed"
+
+# Permission level granted to the requesting user when a repo is created.
+default_collaborator_permission: "push"
+
+# Visibility for newly created repositories.
+default_repo_visibility: "private"

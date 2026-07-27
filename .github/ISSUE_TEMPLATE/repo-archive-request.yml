@@ -1,0 +1,26 @@
+name: "🗄️ Repository archive request"
+description: Request an existing repository to be archived.
+title: "[Repo Archive]: "
+labels: ["repo-request:archive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request an existing repository be archived. Once
+        submitted, an automated check confirms the repository exists. If
+        everything is green the request is automatically executed.
+  - type: input
+    id: repository-name
+    attributes:
+      label: Repository name
+      description: The exact name of the repository to archive.
+      placeholder: team1-my-service
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for archiving
+      description: Optional context on why this repository is being archived.
+    validations:
+      required: false
