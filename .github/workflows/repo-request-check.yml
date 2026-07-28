@@ -29,6 +29,7 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GOVERNANCE_ORG: ${{ vars.GOVERNANCE_ORG }}
           APPLICATION_ID: ${{ vars.APPLICATION_ID }}
           APPLICATION_PRIVATE_KEY: ${{ secrets.APPLICATION_PRIVATE_KEY }}
         run: python scripts/check_repo_request.py

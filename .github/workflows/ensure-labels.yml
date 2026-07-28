@@ -28,6 +28,7 @@ jobs:
       - name: Ensure labels
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GOVERNANCE_ORG: ${{ vars.GOVERNANCE_ORG }}
           APPLICATION_ID: ${{ vars.APPLICATION_ID }}
           APPLICATION_PRIVATE_KEY: ${{ secrets.APPLICATION_PRIVATE_KEY }}
         run: python scripts/ensure_labels.py

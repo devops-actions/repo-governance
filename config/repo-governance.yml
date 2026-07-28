@@ -2,7 +2,9 @@
 # Consumed by scripts/ghgov/config.py
 
 # GitHub organization that repositories are created in / archived from.
-org: "my-org"
+# Leave unset here and set the `GOVERNANCE_ORG` repo variable (vars.GOVERNANCE_ORG)
+# instead so the org can be changed (e.g. for a demo org) without editing this file.
+# org: "my-org"
 
 # Naming convention enforced on requested repository names.
 # Expected shape: "<prefix>-<name>", e.g. "team1-my-service".

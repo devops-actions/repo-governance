@@ -29,6 +29,7 @@ jobs:
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GOVERNANCE_ORG: ${{ vars.GOVERNANCE_ORG }}
           APPLICATION_ID: ${{ vars.APPLICATION_ID }}
           APPLICATION_PRIVATE_KEY: ${{ secrets.APPLICATION_PRIVATE_KEY }}
         run: python scripts/execute_repo_request.py

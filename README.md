@@ -25,8 +25,10 @@ archiving existing ones, entirely through GitHub Issue Forms:
 
 All GitHub API calls run as a GitHub App (`vars.APPLICATION_ID` +
 `secrets.APPLICATION_PRIVATE_KEY`), never a personal token. The target
-organization is configurable via `config/repo-governance.yml` (`org:`) or the
-`GOVERNANCE_ORG` environment variable.
+organization is set via the **`GOVERNANCE_ORG` repository variable**
+(`vars.GOVERNANCE_ORG`, wired into all three workflows), which lets you point
+this repo at a different org (e.g. a demo org) without editing tracked files.
+It falls back to `org:` in `config/repo-governance.yml` if the variable is unset.
 
 ### Code layout
 
