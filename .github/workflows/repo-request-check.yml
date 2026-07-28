@@ -1,0 +1,35 @@
+name: Repo request - check
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'repo-request:create') ||
+      contains(github.event.issue.labels.*.name, 'repo-request:archive')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Run repo request check
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GOVERNANCE_ORG: ${{ vars.GOVERNANCE_ORG }}
+          APPLICATION_ID: ${{ vars.APPLICATION_ID }}
+          APPLICATION_PRIVATE_KEY: ${{ secrets.APPLICATION_PRIVATE_KEY }}
+        run: python scripts/check_repo_request.py
